@@ -29,6 +29,22 @@ public class CourseService {
     public List<Course> getAllCourse() {
         return  courseRepository.findAll();
     }
+    public String deleteCourseId(Long id){
+        courseRepository.deleteById(id);
+        return "Delete Successfully";
+    }
+
+    public String updateCourseId(Course course)
+    {
+        if(courseRepository.existsById(course.getId())){
+        courseRepository.save(course);
+        return "updated successfully";
+        }
+        else{
+            courseRepository.save(course);
+           return "course not exist updating new course";
+        }
+    }
 
 
 

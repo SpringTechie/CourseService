@@ -28,6 +28,17 @@ public class CourseController {
         return  courseService.getAllCourse();
     }
 
+
+   @DeleteMapping("/delete/id/{id}")
+    public String deleteById(@PathVariable long id){
+        return courseService.deleteCourseId(id);
+   }
+
+   @PutMapping("/update/course")
+    public String updateByCourse(Course course){
+        return courseService.updateCourseId(course);
+   }
+
     // delete course by id
     // update course by id
 
