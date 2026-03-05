@@ -14,8 +14,6 @@ public class CourseController {
 
     @Autowired
     private CourseService courseService;
-    @Autowired
-    private RestTemplate restTemplate;
 
     @PostMapping("/create/course")
     public String createCourse(@RequestBody Course course) {
@@ -28,9 +26,14 @@ public class CourseController {
         return  courseService.getAllCourse();
     }
 
+    @PostMapping("/get/courses/byIds")
+    public List<Course> getCourseByIds(@RequestBody List<String> courseIds) {
+       return courseService.getCoursesByIds(courseIds);
+    }
+
 
    @DeleteMapping("/delete/id/{id}")
-    public String deleteById(@PathVariable long id){
+    public String deleteById(@PathVariable String id){
         return courseService.deleteCourseId(id);
    }
 
@@ -40,7 +43,11 @@ public class CourseController {
    }
 
     // delete course by id
-    // update course by id
+    @DeleteMapping("/delete/id/{id}")
+    public String deleteCourseById(@PathVariable String courseId) {
+        return courseService.deleteCourse(courseId);
+    }
+
 
 
 

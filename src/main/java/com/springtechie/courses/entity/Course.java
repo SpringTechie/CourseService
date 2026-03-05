@@ -3,7 +3,15 @@ package com.springtechie.courses.entity;
 import com.springtechie.courses.constants.CourseLevel;
 import com.springtechie.courses.constants.CourseMode;
 import com.springtechie.courses.constants.CourseType;
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -14,8 +22,6 @@ import java.time.LocalDateTime;
 public class Course {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
     private String courseCode;
     private String courseName;
     private String description;
@@ -40,14 +46,6 @@ public class Course {
     @PreUpdate
     public void onUpdate() {
         this.updatedAt = LocalDateTime.now();
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getCourseCode() {
@@ -122,8 +120,7 @@ public class Course {
         this.courseMode = courseMode;
     }
 
-    public Course(Long id, String courseCode, String courseName, String description, CourseType courseType, CourseLevel courseLevel, Integer durationInHours, Double fee, String instructorName, CourseMode courseMode, LocalDateTime createdAt, LocalDateTime updatedAt) {
-        this.id = id;
+    public Course(String courseCode, String courseName, String description, CourseType courseType, CourseLevel courseLevel, Integer durationInHours, Double fee, String instructorName, CourseMode courseMode, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.courseCode = courseCode;
         this.courseName = courseName;
         this.description = description;

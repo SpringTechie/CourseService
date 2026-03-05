@@ -29,14 +29,22 @@ public class CourseService {
     public List<Course> getAllCourse() {
         return  courseRepository.findAll();
     }
-    public String deleteCourseId(Long id){
+    public String deleteCourse(String courseId) {
+          courseRepository.deleteById(courseId);
+          return "Deleted Successfully";
+    }
+
+    public List<Course> getCoursesByIds(List<String> ids) {
+        return courseRepository.findAllById(ids);
+    }
+    public String deleteCourseId(String id){
         courseRepository.deleteById(id);
         return "Delete Successfully";
     }
 
     public String updateCourseId(Course course)
     {
-        if(courseRepository.existsById(course.getId())){
+        if(courseRepository.existsById(course.getCourseCode())){
         courseRepository.save(course);
         return "updated successfully";
         }
